@@ -1,0 +1,320 @@
+/* =========================================================
+   personajes.css — Sección "Personajes modelado 3D"
+   Usa las variables --ui-* definidas en styles.css (tema global)
+   y reutiliza .seccion, .etiqueta, .boton, .entrada-categoria.
+========================================================= */
+
+.personajes-intro {
+    max-width: 640px;
+    margin: -30px 0 40px;
+    color: var(--ui-muted);
+}
+
+.personajes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.personaje-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.personaje-card:hover,
+.personaje-card:focus-within {
+    transform: translateY(-6px);
+    border-color: var(--ui-accent);
+    box-shadow: var(--ui-shadow);
+}
+
+.personaje-card.is-activa {
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 2px var(--ui-accent), var(--ui-shadow);
+}
+
+.personaje-stage,
+.inspector-visor {
+    position: relative;
+    overflow: hidden;
+    background: var(--ui-stage);
+}
+
+.personaje-stage {
+    aspect-ratio: 4 / 5;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.visor-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none;
+}
+
+.personaje-cargando,
+.inspector-estado-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ui-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.personaje-cargando::before,
+.inspector-estado-overlay::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--ui-border);
+    border-top-color: var(--ui-accent);
+    border-radius: 50%;
+    animation: personaje-spin 0.9s linear infinite;
+}
+
+.is-listo > .personaje-cargando,
+.is-listo > .inspector-estado-overlay {
+    opacity: 0;
+}
+
+.is-error > .personaje-cargando::before,
+.is-error > .inspector-estado-overlay::before {
+    display: none;
+}
+
+@keyframes personaje-spin {
+    to { transform: rotate(360deg); }
+}
+
+.personaje-info {
+    padding: 22px 25px 25px;
+}
+
+.personaje-info h3 {
+    margin: 8px 0 4px;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+}
+
+.personaje-info p:not(.entrada-categoria) {
+    margin: 0 0 18px;
+    color: var(--ui-muted);
+}
+
+.personaje-btn {
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------------- Inspector 360° ---------------- */
+
+.inspector {
+    margin-top: 45px;
+    padding: 28px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 24px;
+    scroll-margin-top: 20px;
+}
+
+.inspector:fullscreen {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+    overflow: auto;
+}
+
+.inspector:fullscreen .inspector-visor {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.inspector-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.inspector-cabecera h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    letter-spacing: -0.03em;
+}
+
+.inspector-cabecera h3 span {
+    color: var(--ui-accent);
+}
+
+.personaje-tabs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 6px;
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+}
+
+.personaje-tab {
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.personaje-tab:hover {
+    color: var(--ui-accent);
+}
+
+.personaje-tab[aria-selected="true"] {
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
+}
+
+.inspector-visor {
+    height: min(70vh, 620px);
+    min-height: 360px;
+    border: 1px solid var(--ui-border);
+    border-radius: 18px;
+    cursor: grab;
+}
+
+.inspector-visor:active {
+    cursor: grabbing;
+}
+
+.inspector-visor:focus-visible {
+    outline: 3px solid var(--ui-accent);
+    outline-offset: 3px;
+}
+
+.inspector-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.inspector-controles button {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--ui-surface-2);
+    color: var(--ui-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.inspector-controles button:hover {
+    border-color: var(--ui-accent);
+    transform: translateY(-2px);
+}
+
+.inspector-controles button[aria-pressed="false"] {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent);
+}
+
+.inspector-ayuda {
+    margin: 0 0 0 auto;
+    color: var(--ui-muted);
+    font-size: 0.82rem;
+}
+
+.inspector-ayuda kbd {
+    padding: 1px 6px;
+    border: 1px solid var(--ui-border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--ui-surface-2);
+    font-size: 0.8em;
+}
+
+/* ---------------- Responsivo ---------------- */
+
+@media (max-width: 1000px) {
+    .personajes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .personajes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personaje-stage {
+        aspect-ratio: 1 / 1;
+    }
+
+    .inspector {
+        padding: 16px;
+    }
+
+    .inspector-visor {
+        height: 62vh;
+        min-height: 320px;
+    }
+
+    .personaje-tabs {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .personaje-tab {
+        flex: 1;
+        padding: 8px 10px;
+    }
+
+    .inspector-ayuda {
+        margin-left: 0;
+    }
+}
+
+/* ---------------- Escenario modelado 3D ---------------- */
+
+.escena-marco {
+    margin-top: 0;
+}
+
+.escena-visor {
+    height: min(75vh, 680px);
+}
+
+@media (max-width: 680px) {
+    .escena-visor {
+        height: 60vh;
+    }
+}

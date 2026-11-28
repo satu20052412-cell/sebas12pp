@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Minijuego WebAR Ensamblaje de Núcleo / Arsenal 3D creado con A-Frame: escanea y ensambla 5 piezas antes de que acabe el tiempo.">
+    <title>Experiencia AR | Sebastián</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ar.css">
+    <script src="js/tema.js"></script>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="js/ar-juego.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1 class="logo-nombre">
+            <a href="index.html" aria-label="Ir al inicio">SEBASTIÁN</a>
+        </h1>
+
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+                <li><a href="index.html#habilidades">Habilidades</a></li>
+                <li><a href="index.html#proyectos">Proyectos</a></li>
+                <li><a href="index.html#personajes">Personajes 3D</a></li>
+                <li><a href="index.html#escenario">Escenario 3D</a></li>
+                <li><a href="juegos.html">Juegos</a></li>
+                <li><a href="ar-experience.html" aria-current="page">AR</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-acciones">
+            <button class="tema-toggle" type="button" data-tema-toggle aria-pressed="false">
+                <span class="tema-icono" aria-hidden="true"></span>
+                <span class="tema-texto">Modo oscuro</span>
+            </button>
+            <a class="boton-header" href="contacto.html">Hablemos</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="pagina-hero ar-hero" aria-labelledby="titulo-ar">
+            <p class="etiqueta">WEBAR · A-FRAME · RAYCASTER</p>
+            <h2 id="titulo-ar">
+                Ensamblaje de Núcleo
+                <span>Arsenal 3D.</span>
+            </h2>
+            <p>
+                Escanea las cinco piezas que orbitan el núcleo y ensámblalas antes de que se acabe el tiempo.
+                Funciona con mouse en escritorio, con toque en móvil, con la mirada sostenida en el centro
+                de la pantalla y sobre la imagen real de tu cámara.
+            </p>
+        </section>
+
+        <section class="ar-juego" aria-label="Minijuego WebAR">
+            <div class="ar-escena-wrap" id="ar-escena-wrap">
+                <video id="ar-video" class="ar-video" playsinline muted hidden></video>
+
+                <a-scene embedded
+                         class="ar-escena"
+                         renderer="antialias: true; alpha: true; colorManagement: true; maxCanvasWidth: 1920; maxCanvasHeight: 1920"
+                         xr-mode-ui="enabled: true; XRMode: ar"
+                         loading-screen="enabled: false"
+                         reloj-ar
+                         cursor="rayOrigin: mouse; fuse: false"
+                         raycaster="objects: .interactivo; far: 30">
+
+                    <a-entity light="type: ambient; color: #b9b3e6; intensity: 0.7"></a-entity>
+                    <a-entity light="type: directional; color: #ffffff; intensity: 1.6" position="1.5 3 2"></a-entity>
+                    <a-entity light="type: directional; color: #9d86ff; intensity: 0.9" position="-2 1.5 -1"></a-entity>
+
+                    <a-sky id="ar-cielo" color="#0b1020" hide-on-enter-ar></a-sky>
+                    <a-entity id="ar-suelo" hide-on-enter-ar
+                              geometry="primitive: plane; width: 30; height: 30; segmentsWidth: 30; segmentsHeight: 30"
+                              material="shader: flat; color: #2a3560; wireframe: true; opacity: 0.35; transparent: true"
+                              rotation="-90 0 0"></a-entity>
+
+                    <a-entity id="ar-mundo"></a-entity>
+
+                    <a-entity id="ar-camara" camera position="0 1.6 0" look-controls="magicWindowTrackingEnabled: true" wasd-controls="enabled: false">
+                        <a-entity id="ar-cursor-mirada"
+                                  cursor="fuse: true; fuseTimeout: 800"
+                                  raycaster="objects: .interactivo; far: 30"
+                                  position="0 0 -1"
+                                  geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
+                                  material="shader: flat; color: #22d3ee; opacity: 0.9; transparent: true"
+                                  animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 800; from: 1 1 1; to: 0.25 0.25 0.25"
+                                  animation__leave="property: scale; startEvents: mouseleave; easing: easeOutCubic; dur: 200; to: 1 1 1"
+                                  animation__click="property: scale; startEvents: click; easing: easeOutCubic; dur: 200; from: 2 2 2; to: 1 1 1"></a-entity>
+                    </a-entity>
+                </a-scene>
+
+                <!-- HUD sobre la escena -->
+                <div class="ar-hud" aria-label="Indicadores del juego">
+                    <div class="ar-chip"><span>Ensamblaje</span><strong id="hud-piezas">0/5</strong></div>
+                    <div class="ar-chip"><span>Nivel</span><strong id="hud-nivel">1</strong></div>
+                    <div class="ar-chip"><span>Puntaje</span><strong id="hud-puntaje">0</strong></div>
+                    <div class="ar-chip ar-chip-tiempo"><span>Tiempo</span><strong id="hud-tiempo">45 s</strong></div>
+                    <div class="ar-chip"><span>Récord</span><strong id="hud-record">—</strong></div>
+                    <div class="ar-barra" aria-hidden="true"><div id="hud-barra"></div></div>
+                </div>
+                <p class="ar-escaneo" id="hud-escaneo" hidden></p>
+                <p class="ar-aviso" id="ar-aviso" role="status" hidden></p>
+
+                <div class="ar-overlay" id="ar-overlay" hidden>
+                    <h3 id="ar-ov-titulo">Ensamblaje de Núcleo</h3>
+                    <p id="ar-ov-texto"></p>
+                    <div class="ar-overlay-botones">
+                        <button class="boton boton-principal" id="ar-ov-main" type="button">Iniciar partida</button>
+                        <button class="boton ar-boton-sec" id="ar-ov-sec" type="button" hidden>Terminar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ar-controles">
+                <button class="boton boton-principal" id="btn-ar-iniciar" type="button">Iniciar</button>
+                <button class="ar-boton" id="btn-ar-camara" type="button" aria-pressed="false">Activar cámara AR</button>
+                <button class="ar-boton ar-boton-peligro" id="btn-ar-limpiar" type="button">Limpiar métricas</button>
+                <p class="ar-ayuda">Mouse/toque: clic sobre la pieza · Mirada: mantén el anillo central sobre una pieza 0,8 s · Arrastra para mirar alrededor.</p>
+            </div>
+            <p class="visualmente-oculto" id="ar-vivo" aria-live="polite"></p>
+        </section>
+
+        <section class="ar-datos" aria-labelledby="titulo-ar-datos">
+            <p class="etiqueta">MÉTRICAS · LOCALSTORAGE</p>
+            <h2 id="titulo-ar-datos">Récords e historial <span>de partidas.</span></h2>
+
+            <div class="ar-records">
+                <div class="ar-record"><span>Mejor puntaje</span><strong id="rec-puntaje">—</strong></div>
+                <div class="ar-record"><span>Mejor tiempo de ensamblaje</span><strong id="rec-tiempo">—</strong></div>
+                <div class="ar-record"><span>Interacciones totales</span><strong id="rec-interacciones">0</strong></div>
+                <div class="ar-record"><span>Partidas registradas</span><strong id="rec-partidas">0</strong></div>
+            </div>
+
+            <div class="ar-tabla-wrap">
+                <table class="ar-tabla">
+                    <caption class="visualmente-oculto">Historial de partidas del minijuego WebAR, de la más reciente a la más antigua</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Partida</th>
+                            <th scope="col">Fecha y hora</th>
+                            <th scope="col">Puntaje</th>
+                            <th scope="col">Nivel</th>
+                            <th scope="col">Piezas</th>
+                            <th scope="col">Tiempo restante</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Interacciones</th>
+                            <th scope="col">Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-ar-cuerpo"></tbody>
+                </table>
+                <p class="ar-tabla-vacia" id="tabla-ar-vacia">Aún no hay partidas registradas. ¡Juega la primera!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Sebastián. Portafolio personal.</p>
+        <nav aria-label="Navegación del pie de página">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="juegos.html">Juegos</a></li>
+                <li><a href="ar-experience.html">AR</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

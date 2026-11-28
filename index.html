@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio personal de Sebastián, estudiante y desarrollador web.">
+    <title>Portafolio | Sebastián</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/personajes.css">
+    <script src="js/tema.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1 class="logo-nombre">
+            <a href="index.html" aria-label="Ir al inicio">SEBASTIÁN</a>
+        </h1>
+
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#personajes">Personajes 3D</a></li>
+                <li><a href="#escenario">Escenario 3D</a></li>
+                <li><a href="juegos.html">Juegos</a></li>
+                <li><a href="ar-experience.html">AR</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-acciones">
+            <button class="tema-toggle" type="button" data-tema-toggle aria-pressed="false">
+                <span class="tema-icono" aria-hidden="true"></span>
+                <span class="tema-texto">Modo oscuro</span>
+            </button>
+            <a class="boton-header" href="contacto.html">Hablemos</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="inicio" id="inicio" aria-labelledby="titulo-inicio">
+            <div class="inicio-contenido">
+                <div class="inicio-texto">
+                    <p class="etiqueta">01 — PORTAFOLIO</p>
+                    <h2 id="titulo-inicio">
+                        Diseñando y creando
+                        <span>experiencias digitales.</span>
+                    </h2>
+                    <p>
+                        Soy Sebastián, estudiante interesado en el desarrollo web,
+                        el diseño y la creación de proyectos digitales.
+                    </p>
+                    <div class="inicio-botones">
+                        <a class="boton boton-principal" href="#proyectos">
+                            Ver proyectos
+                        </a>
+                        <a class="boton boton-secundario" href="contacto.html">
+                            Hablemos
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="inicio-visual" aria-label="Imagen principal del portafolio">
+                    <div class="forma forma-uno"></div>
+                    <div class="forma forma-dos"></div>
+
+                    <div class="portada-interactiva">
+                        <img src="img/portada.webp" alt="Imagen de portada del portafolio de Sebastián">
+                    </div>
+
+                    <div class="numero">
+                        <strong>2026</strong>
+                        <span>PORTAFOLIO</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="seccion" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+            <div class="seccion-numero">02</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">SOBRE MÍ</p>
+                <h2 id="titulo-sobre-mi">
+                    Una mezcla de
+                    <span>creatividad y tecnología.</span>
+                </h2>
+
+                <div class="sobre-grid">
+                    <div>
+                        <p>
+                            Me interesa crear soluciones digitales que combinen
+                            diseño, tecnología y comunicación.
+                        </p>
+                        <p>
+                            Durante mi formación he trabajado en proyectos de
+                            desarrollo web y multimedia, fortaleciendo mis
+                            conocimientos mediante la práctica.
+                        </p>
+                    </div>
+
+                    <div class="sobre-dato">
+                        <strong>01</strong>
+                        <span>Desarrollo web</span>
+                    </div>
+
+                    <div class="sobre-dato">
+                        <strong>02</strong>
+                        <span>Diseño digital</span>
+                    </div>
+
+                    <div class="sobre-dato">
+                        <strong>03</strong>
+                        <span>Contenido multimedia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" aria-labelledby="titulo-estadisticas">
+            <div class="seccion-numero">03</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">PERFIL</p>
+                <h2 id="titulo-estadisticas">
+                    Lo que define mi
+                    <span>forma de trabajar.</span>
+                </h2>
+
+                <div class="stats-grid">
+                    <article class="stat">
+                        <strong>01</strong>
+                        <h3>Creatividad</h3>
+                        <p>
+                            Busco nuevas formas de presentar ideas y resolver problemas.
+                        </p>
+                    </article>
+
+                    <article class="stat">
+                        <strong>02</strong>
+                        <h3>Aprendizaje</h3>
+                        <p>
+                            Me gusta aprender nuevas herramientas y aplicarlas en proyectos reales.
+                        </p>
+                    </article>
+
+                    <article class="stat">
+                        <strong>03</strong>
+                        <h3>Adaptabilidad</h3>
+                        <p>
+                            Puedo trabajar diferentes etapas de un proyecto digital.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" id="habilidades" aria-labelledby="titulo-habilidades">
+            <div class="seccion-numero">04</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">HABILIDADES</p>
+                <h2 id="titulo-habilidades">
+                    Herramientas para
+                    <span>crear proyectos.</span>
+                </h2>
+
+                <ul class="habilidades-lista">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Bootstrap</li>
+                    <li>Diseño UI/UX</li>
+                    <li>Edición multimedia</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="seccion" id="proyectos" aria-labelledby="titulo-proyectos">
+            <div class="seccion-numero">05</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">PROYECTOS</p>
+                <h2 id="titulo-proyectos">
+                    Trabajos que he
+                    <span>desarrollado.</span>
+                </h2>
+
+                <div class="proyectos-grid">
+                    <article class="proyecto">
+                        <div class="proyecto-imagen">
+                            <img src="img/trabajos.webp" alt="Captura del primer proyecto realizado por Sebastián">
+                        </div>
+                        <div class="proyecto-info">
+                            <p class="entrada-categoria">01 — PROYECTO</p>
+                            <h3>Proyecto web</h3>
+                            <p>Proyecto enfocado en la creación de una experiencia web funcional y visual.</p>
+                        </div>
+                    </article>
+
+                    <article class="proyecto">
+                        <div class="proyecto-imagen">
+                            <img src="img/trabajos1.webp" alt="Captura del segundo proyecto realizado por Sebastián">
+                        </div>
+                        <div class="proyecto-info">
+                            <p class="entrada-categoria">02 — PROYECTO</p>
+                            <h3>Diseño digital</h3>
+                            <p>Propuesta visual orientada a comunicar una idea de manera clara y atractiva.</p>
+                        </div>
+                    </article>
+
+                    <article class="proyecto">
+                        <div class="proyecto-imagen">
+                            <img src="img/trabajos2.webp" alt="Captura del tercer proyecto realizado por Sebastián">
+                        </div>
+                        <div class="proyecto-info">
+                            <p class="entrada-categoria">03 — PROYECTO</p>
+                            <h3>Proyecto multimedia</h3>
+                            <p>Trabajo que integra diferentes recursos digitales y multimedia.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion personajes" id="personajes" aria-labelledby="titulo-personajes">
+            <div class="seccion-numero">06</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">MODELADO 3D · BLENDER</p>
+                <h2 id="titulo-personajes">
+                    Personajes
+                    <span>modelado 3D</span>
+                </h2>
+                <p class="personajes-intro">
+                    Tres personajes modelados, texturizados y animados. Haz clic en una tarjeta
+                    para inspeccionarlo en 360°: gíralo en cualquier eje, acércate y desplázate.
+                </p>
+
+                <div class="personajes-grid">
+                    <article class="personaje-card" data-personaje="akane">
+                        <div class="personaje-stage" data-visor-tarjeta="akane" role="img" aria-label="Modelo 3D de Akane girando">
+                            <span class="personaje-cargando">Cargando Akane…</span>
+                        </div>
+                        <div class="personaje-info">
+                            <p class="entrada-categoria">01 — PERSONAJE</p>
+                            <h3>Akane</h3>
+                            <p>Ciclo de caminata · modelo con rig completo.</p>
+                            <button class="boton boton-principal personaje-btn" type="button">Inspeccionar 360°</button>
+                        </div>
+                    </article>
+
+                    <article class="personaje-card" data-personaje="saori">
+                        <div class="personaje-stage" data-visor-tarjeta="saori" role="img" aria-label="Modelo 3D de Saori girando">
+                            <span class="personaje-cargando">Cargando Saori…</span>
+                        </div>
+                        <div class="personaje-info">
+                            <p class="entrada-categoria">02 — PERSONAJE</p>
+                            <h3>Saori</h3>
+                            <p>Animación de baile · modelo con rig completo.</p>
+                            <button class="boton boton-principal personaje-btn" type="button">Inspeccionar 360°</button>
+                        </div>
+                    </article>
+
+                    <article class="personaje-card" data-personaje="kaito">
+                        <div class="personaje-stage" data-visor-tarjeta="kaito" role="img" aria-label="Modelo 3D de Kaito girando">
+                            <span class="personaje-cargando">Cargando Kaito…</span>
+                        </div>
+                        <div class="personaje-info">
+                            <p class="entrada-categoria">03 — PERSONAJE</p>
+                            <h3>Kaito</h3>
+                            <p>Pose de reposo animada · modelo con rig completo.</p>
+                            <button class="boton boton-principal personaje-btn" type="button">Inspeccionar 360°</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="inspector" id="inspector-360" role="region" aria-labelledby="titulo-inspector">
+                    <div class="inspector-cabecera">
+                        <h3 id="titulo-inspector">Inspección 360° — <span id="inspector-nombre">Akane</span></h3>
+                        <div class="personaje-tabs" role="tablist" aria-label="Elegir personaje">
+                            <button class="personaje-tab" type="button" role="tab" id="tab-akane" aria-selected="true" aria-controls="inspector-visor" data-tab-personaje="akane">Akane</button>
+                            <button class="personaje-tab" type="button" role="tab" id="tab-saori" aria-selected="false" aria-controls="inspector-visor" tabindex="-1" data-tab-personaje="saori">Saori</button>
+                            <button class="personaje-tab" type="button" role="tab" id="tab-kaito" aria-selected="false" aria-controls="inspector-visor" tabindex="-1" data-tab-personaje="kaito">Kaito</button>
+                        </div>
+                    </div>
+
+                    <div class="inspector-visor" id="inspector-visor" role="tabpanel" tabindex="0" aria-label="Visor 360° del personaje Akane">
+                        <span class="inspector-estado-overlay">Cargando modelo…</span>
+                    </div>
+                    <p class="visualmente-oculto" id="inspector-estado" aria-live="polite"></p>
+
+                    <div class="inspector-controles">
+                        <button id="btn-autogiro" type="button" aria-pressed="true">Pausar giro</button>
+                        <button id="btn-reset-camara" type="button">Reiniciar cámara</button>
+                        <button id="btn-animacion" type="button" aria-pressed="true">Pausar animación</button>
+                        <button id="btn-pantalla" type="button">Pantalla completa</button>
+                        <p class="inspector-ayuda">
+                            Arrastrar: rotar libre · Rueda / pellizco: zoom · Clic derecho / 2 dedos: desplazar ·
+                            <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> girar · <kbd>0</kbd> reiniciar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion escenario" id="escenario" aria-labelledby="titulo-escenario">
+            <div class="seccion-numero">07</div>
+            <div class="seccion-contenido">
+                <p class="etiqueta">MODELADO 3D · PARCIAL 3.ER CORTE</p>
+                <h2 id="titulo-escenario">
+                    Escenario
+                    <span>modelado 3D</span>
+                </h2>
+                <p class="personajes-intro">
+                    Una esquina urbana en obra: edificios dañados, grúa, columnas de piedra, vegetación,
+                    vehículos y mobiliario de calle, compuesta en Blender. Gírala libremente en 360°.
+                </p>
+
+                <div class="inspector escena-marco" id="escena-360" role="region" aria-labelledby="titulo-escena-visor">
+                    <div class="inspector-cabecera">
+                        <h3 id="titulo-escena-visor">Inspección 360° — <span>Escenario urbano</span></h3>
+                    </div>
+
+                    <div class="inspector-visor escena-visor" id="escena-visor" tabindex="0" role="img" aria-label="Visor 360° del escenario urbano modelado en Blender">
+                        <span class="inspector-estado-overlay">Cargando escenario…</span>
+                    </div>
+                    <p class="visualmente-oculto" id="escena-estado" aria-live="polite"></p>
+
+                    <div class="inspector-controles">
+                        <button id="esc-btn-autogiro" type="button" aria-pressed="true">Pausar giro</button>
+                        <button id="esc-btn-reset" type="button">Reiniciar cámara</button>
+                        <button id="esc-btn-pantalla" type="button">Pantalla completa</button>
+                        <p class="inspector-ayuda">
+                            Arrastrar: rotar libre · Rueda / pellizco: zoom · Clic derecho / 2 dedos: desplazar ·
+                            <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> girar · <kbd>0</kbd> reiniciar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="juegos-banner" id="juegos" aria-labelledby="titulo-juegos">
+            <div class="juegos-texto">
+                <p class="etiqueta">ZONA ARCADE</p>
+                <h2 id="titulo-juegos">
+                    Toma el control
+                    <span>y juega.</span>
+                </h2>
+                <p>
+                    Fútbol 2D y Ping-Pong creados con JavaScript y HTML5 Canvas.
+                    Juega contra la IA o con un amigo en el mismo teclado.
+                </p>
+                <a class="boton-juegos" href="juegos.html">
+                    Juegos <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="juegos-visual" aria-hidden="true">
+                <div class="pala pala-izq"></div>
+                <div class="pala pala-der"></div>
+                <div class="pelota"></div>
+            </div>
+        </section>
+
+        <section class="cta" aria-labelledby="titulo-cta">
+            <div>
+                <p class="etiqueta">¿TRABAJAMOS JUNTOS?</p>
+                <h2 id="titulo-cta">
+                    Tengo una idea y
+                    <span>quiero convertirla en realidad.</span>
+                </h2>
+            </div>
+            <a class="boton boton-blanco" href="contacto.html">Contactarme</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Sebastián. Portafolio personal.</p>
+        <nav aria-label="Navegación del pie de página">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="juegos.html">Juegos</a></li>
+                <li><a href="ar-experience.html">AR</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="js/personajes3d.js"></script>
+    <script type="module" src="js/escena3d.js"></script>
+</body>
+</html>
