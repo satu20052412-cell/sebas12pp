@@ -10,7 +10,7 @@ import { THREE, Visor, reduceMotion } from './visor3d.js';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 
 const ESCENARIO = {
-  url: 'assets/models/escenario-parcial3.glb',
+  url: 'escenario-parcial3.glb',
   // "Plano" es una ayuda de Blender que tapa media escena: se oculta.
   ocultar: ['Plano'],
   // Encuadre manual: ignora vértices sueltos muy lejanos del objeto "Cube.007"
