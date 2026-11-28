@@ -14,9 +14,9 @@ import { THREE, Visor, reduceMotion } from './visor3d.js';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 
 const PERSONAJES = {
-  akane: { nombre: 'Akane', url: 'assets/models/akane.glb' },
-  saori: { nombre: 'Saori', url: 'assets/models/saori.glb' },
-  kaito: { nombre: 'Kaito', url: 'assets/models/kaito.glb' }
+  akane: { nombre: 'Akane', url: 'akane.glb' },
+  saori: { nombre: 'Saori', url: 'saori.glb' },
+  kaito: { nombre: 'Kaito', url: 'kaito.glb' }
 };
 
 
